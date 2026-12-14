@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práca v Nemecku bez chaosu — ukážka zadarmo | MIMI</title>
+<meta name="description" content="10 viet po nemecky pred prvým telefonátom s agentúrou, checklist dokumentov a varovné signály podvodných ponúk. Ukážka zadarmo pre opatrovateľky a remeselníkov.">
+<style>
+:root{
+  --black:#07040d; --ink:#0d0718; --royal:#3b1166; --royal2:#5b21b6;
+  --violet:#8b5cf6; --gold:#d4af37; --gold2:#f0d488; --text:#f5f1ff;
+  --muted:#c9bfe0; --faint:#9a8bb8; --line:rgba(212,175,55,.28);
+  --card:rgba(255,255,255,.045); --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(1100px 620px at 12% -8%, rgba(91,33,182,.55), transparent 60%),
+    radial-gradient(900px 560px at 105% 32%, rgba(59,17,102,.65), transparent 62%),
+    radial-gradient(760px 520px at 50% 115%, rgba(59,17,102,.5), transparent 65%),
+    var(--black);
+  color:var(--text); line-height:1.55; min-height:100vh;
+}
+.preview-bar{
+  position:sticky;top:0;z-index:50;text-align:center;padding:10px 16px;
+  background:linear-gradient(90deg,#2a0a4a,#3b1166,#2a0a4a);
+  border-bottom:1px solid var(--line);color:var(--gold2);
+  font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+header{display:flex;justify-content:space-between;align-items:center;padding:26px 0 8px}
+.brand{letter-spacing:.34em;font-weight:700;font-size:.95rem}
+.brand span{color:var(--gold)}
+.brand small{display:block;letter-spacing:.22em;color:var(--faint);font-weight:500;font-size:.62rem;margin-top:3px}
+.free{border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:7px 16px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.hero{text-align:center;padding:34px 0 8px;position:relative}
+.orb{width:168px;height:168px;margin:6px auto 26px;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 34% 28%, #a78bfa 0%, #6d28d9 34%, #2e1065 68%, #12071f 100%);
+  box-shadow:0 0 0 1px rgba(212,175,55,.35),0 0 70px rgba(109,40,217,.55),inset -18px -24px 50px rgba(0,0,0,.65),inset 14px 16px 34px rgba(255,255,255,.14);}
+.orb::before,.orb::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(212,175,55,.4)}
+.orb::before{inset:-22px;border-top-color:var(--gold);border-left-color:transparent;transform:rotate(-24deg)}
+.orb::after{inset:-38px;border-color:rgba(139,92,246,.28);border-bottom-color:rgba(212,175,55,.55);transform:rotate(18deg)}
+.eyebrow{color:var(--gold2);letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.08;font-weight:800;letter-spacing:-.01em;margin:14px auto 16px;max-width:780px}
+.rule{width:190px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto;position:relative}
+.rule::after{content:"";position:absolute;left:50%;top:-4px;width:9px;height:9px;background:var(--gold);transform:translateX(-50%) rotate(45deg)}
+.lead{color:var(--muted);font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:680px;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 6px}
+.chip{border:1px solid rgba(139,92,246,.4);background:rgba(59,17,102,.28);border-radius:999px;padding:8px 16px;font-size:.9rem;color:var(--text)}
+.chip b{color:var(--gold2);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1.05fr;gap:26px;margin-top:38px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(139,92,246,.32);border-radius:var(--radius);padding:28px;backdrop-filter:blur(6px)}
+.card h2{font-size:1.35rem;margin-bottom:6px}
+.card .sub{color:var(--muted);font-size:.98rem;margin-bottom:18px}
+.item{display:flex;gap:14px;padding:15px 0;border-top:1px solid rgba(255,255,255,.08)}
+.item:first-of-type{border-top:none}
+.num{flex:0 0 34px;height:34px;border-radius:50%;border:1px solid var(--line);color:var(--gold2);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.item b{display:block}
+.item p{color:var(--muted);font-size:.95rem}
+.de{color:var(--gold2);font-style:italic}
+.boundary{margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:rgba(212,175,55,.05);font-size:.93rem;color:var(--muted)}
+.boundary b{color:var(--gold2)}
+label{display:block;font-weight:650;margin:20px 0 8px}
+label:first-of-type{margin-top:4px}
+.req{color:var(--gold)}
+input[type=email],textarea{width:100%;background:rgba(7,4,13,.72);border:1px solid rgba(139,92,246,.45);border-radius:14px;color:var(--text);padding:15px 16px;font-size:1.05rem;font-family:inherit}
+input[type=email]:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+textarea{min-height:82px;resize:vertical}
+.hint{color:var(--faint);font-size:.86rem;margin-top:6px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+@media(max-width:520px){.opts.two{grid-template-columns:1fr}}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt span{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid rgba(139,92,246,.45);background:rgba(7,4,13,.55);border-radius:14px;padding:14px 16px;font-weight:600;transition:.15s}
+.opt span em{font-style:normal;color:var(--gold2);font-weight:800;white-space:nowrap}
+.opt input:checked+span{border-color:var(--gold);background:rgba(212,175,55,.1);box-shadow:0 0 0 1px var(--gold) inset}
+.opt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-weight:400;font-size:.94rem;color:var(--muted);cursor:pointer}
+.consent input{width:21px;height:21px;margin-top:2px;accent-color:var(--gold);flex:0 0 auto}
+button{width:100%;margin-top:24px;border:none;cursor:pointer;border-radius:16px;padding:18px;font-size:1.12rem;font-weight:800;letter-spacing:.02em;color:#1c1204;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 14px 34px rgba(212,175,55,.22)}
+button:hover{filter:brightness(1.06)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.micro{text-align:center;color:var(--faint);font-size:.88rem;margin-top:14px}
+.error{display:none;margin-top:16px;border:1px solid #f87171;background:rgba(248,113,113,.1);color:#fecaca;border-radius:14px;padding:13px 16px;font-size:.95rem}
+.success{display:none;text-align:center;padding:18px 4px}
+.success .tick{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-size:2rem;color:var(--gold2);background:rgba(212,175,55,.08)}
+details{margin-top:16px;border-top:1px solid rgba(255,255,255,.09);padding-top:14px}
+summary{cursor:pointer;color:var(--gold2);font-weight:650}
+details p{color:var(--muted);font-size:.92rem;margin-top:10px}
+.faq{margin-top:30px}
+.faq h2{text-align:center;margin-bottom:8px}
+footer{text-align:center;color:var(--faint);font-size:.86rem;margin-top:44px;line-height:1.8}
+footer .todo{color:var(--gold2)}
+.hp{position:absolute;left:-9999px;opacity:0}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="brand">MIMI <span>//</span> NEMECKO<small>SK → DE • PRÍPRAVA PRED ODCHODOM</small></div>
+    <div class="free">Ukážka zadarmo</div>
+  </header>
+
+  <section class="hero">
+    <div class="orb" aria-hidden="true"></div>
+    <p class="eyebrow">Pre opatrovateľky a remeselníkov</p>
+    <h1>Práca v Nemecku<br>bez chaosu</h1>
+    <div class="rule"></div>
+    <p class="lead">10 viet, ktoré potrebuješ pred prvým telefonátom s nemeckou agentúrou — plus checklist dokumentov a varovné signály podvodných ponúk.</p>
+    <div class="chips">
+      <span class="chip"><b>0 €</b> ukážka</span>
+      <span class="chip"><b>5 strán</b> PDF do telefónu</span>
+      <span class="chip"><b>SK → DE</b> hotové vety</span>
+      <span class="chip">Bez sľubov práce</span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-label="Čo je v ukážke">
+      <h2>Čo v ukážke nájdeš</h2>
+      <p class="sub">Krátke, praktické a použiteľné hneď — aj s výslovnosťou.</p>
+      <div class="item"><div class="num">1</div><div><b>10 viet pred prvým telefonátom</b>
+        <p>Napríklad: <span class="de">„Bitte schicken Sie mir das schriftlich.“</span><br>Pošlite mi to prosím písomne.</p></div></div>
+      <div class="item"><div class="num">2</div><div><b>Checklist dokumentov</b>
+        <p>Čo si pripraviť a odfotiť do telefónu, aby ťa nič nezaskočilo.</p></div></div>
+      <div class="item"><div class="num">3</div><div><b>Varovné signály podvodu</b>
+        <p>Tlak podpísať hneď, mzda len ústne, platba vopred bez dokladu — a čo povedať.</p></div></div>
+      <div class="item"><div class="num">4</div><div><b>Hotová správa agentúre</b>
+        <p>Nemecký text na skopírovanie, bez vymýšľania viet.</p></div></div>
+      <div class="boundary"><b>Úprimne:</b> nepredávame prácu a nesľubujeme mzdu ani umiestnenie. Balík nenahrádza právnika, účtovníka ani prekladateľa. Predávame poriadok, prípravu a hotové slová v správnej chvíli.</div>
+    </section>
+
+    <section class="card" aria-label="Formulár na ukážku zadarmo">
+      <div id="formBox">
+        <h2>Pošli mi ukážku zadarmo</h2>
+        <p class="sub">Vyplň 3 krátke veci. Ukážku pošleme na tvoj e-mail.</p>
+        <form id="form" novalidate>
+          <label for="email">Tvoj e-mail <span class="req">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="napr. maria@email.sk" required>
+          <p class="hint">Len na doručenie ukážky. Žiadne doklady, žiadny spam.</p>
+
+          <label>Som… <span class="req">*</span></label>
+          <div class="opts two" role="radiogroup" aria-label="Segment">
+            <label class="opt"><input type="radio" name="segment" value="opatrovatelka"><span>Opatrovateľka</span></label>
+            <label class="opt"><input type="radio" name="segment" value="remeselnik"><span>Remeselník</span></label>
+            <label class="opt"><input type="radio" name="segment" value="ine"><span>Iné povolanie</span></label>
+            <label class="opt"><input type="radio" name="segment" value="agentura"><span>Agentúra</span></label>
+          </div>
+
+          <label>Celý balík by som si kúpil/a… <span class="req">*</span></label>
+          <div class="opts" role="radiogroup" aria-label="Záujem o celý balík">
+            <label class="opt"><input type="radio" name="zaujem" value="balik-19"><span>Áno — celý balík <em>19 €</em></span></label>
+            <label class="opt"><input type="radio" name="zaujem" value="balik-binauris-2499"><span>Áno — balík + Binauris tlmočník <em>24,99 €</em></span></label>
+            <label class="opt"><input type="radio" name="zaujem" value="vaham"><span>Váham — potrebujem vedieť viac</span></label>
+            <label class="opt"><input type="radio" name="zaujem" value="nekupim"><span>Nie, stačí mi ukážka</span></label>
+          </div>
+
+          <label for="chyba">Čo ti v ukážke chýbalo? <span style="color:var(--faint);font-weight:400">(nepovinné)</span></label>
+          <textarea id="chyba" name="chyba" maxlength="280" placeholder="Jedna veta stačí…"></textarea>
+
+          <label class="consent">
+            <input type="checkbox" id="suhlas" name="suhlas">
+            <span>Chcem aj <b>najviac 3 správy</b> o celom balíku (pomoc, časté chyby, ponuka). Súhlas môžem kedykoľvek odvolať, odhlásenie jedným klikom. <span style="color:var(--faint)">(nepovinné — ukážku dostaneš aj bez toho)</span></span>
+          </label>
+
+          <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="error" id="error" role="alert"></div>
+          <button type="submit">Poslať ukážku zadarmo</button>
+          <p class="micro">Odoslaním súhlasíš so spracovaním e-mailu na doručenie ukážky.<br>Žiadny spam. Žiadne doklady. Odhlásenie kedykoľvek.</p>
+        </form>
+        <details>
+          <summary>Ako chránime tvoje údaje</summary>
+          <p>E-mail použijeme len na doručenie ukážky a — len ak zaškrtneš súhlas vyššie — na najviac 3 správy o balíku. Údaje nepredávame ani neposúvame agentúram. Súhlas môžeš odvolať v každej správe jedným klikom alebo e-mailom prevádzkovateľovi. Prevádzkovateľ: Miroslav Vass, IČO 50736051, kontakt muse.mimi.sk@gmail.com. Úplné zásady: ochrana-udajov.html</p>
+        </details>
+      </div>
+      <div class="success" id="success">
+        <div class="tick">✓</div>
+        <h2>Hotovo — skontroluj si e-mail</h2>
+        <p class="sub" style="margin-top:10px">Ukážka „10 viet pred prvým telefonátom“ je na ceste.<br>Ak ju nenájdeš do pár minút, pozri aj priečinok Reklamy / Spam.</p>
+        <div class="boundary" style="text-align:left"><b>Tip:</b> vetu <span class="de">„Bitte schicken Sie mir das schriftlich.“</span> si ulož do telefónu. Pri tlaku podpísať hneď ťa zachráni.</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card faq" aria-label="Časté otázky">
+    <h2>Časté otázky</h2>
+    <details><summary>Je ukážka naozaj zadarmo?</summary><p>Áno, 5 strán PDF za 0 €. Celý balík bude stáť 19 €, s Binauris tlmočníkom 24,99 € — kúpa je dobrovoľná, nič sa ti automaticky nestrhne.</p></details>
+    <details><summary>Sľubujete mi prácu v Nemecku?</summary><p>Nie. Prácu ani mzdu nesľubujeme a nie sme agentúra. Pomáhame ti byť pripravený/á: dokumenty, otázky pred podpisom a hotové nemecké vety.</p></details>
+    <details><summary>Čo je Binauris?</summary><p>Offline tlmočník SK/CZ ↔ DE do jedného telefónu a jedného páru slúchadiel — na mieste, aj bez internetu.</p></details>
+    <details><summary>Musím posielať doklady?</summary><p>Nikdy. Stačí e-mail. Doklady si nechaj u seba; checklist v ukážke ti len povie, čo si pripraviť pre agentúru.</p></details>
+  </section>
+
+  <footer>
+    MIMI • Práca v Nemecku bez chaosu • SK → DE<br>
+    Prevádzkovateľ: Miroslav Vass • IČO 50736051 • muse.mimi.sk@gmail.com • <a href="ochrana-udajov.html" style="color:var(--gold2)">Ochrana osobných údajov</a>
+  </footer>
+</div>
+<script>
+(function(){
+  var ENDPOINT='__APPS_SCRIPT_WEB_APP_URL__';
+  var startedAt=Date.now();
+  var utm={};
+  new URLSearchParams(location.search).forEach(function(v,k){ if(k.indexOf('utm_')===0) utm[k]=v; });
+  var form=document.getElementById('form');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('email').value.trim();
+    var segment=document.querySelector('input[name=segment]:checked');
+    var zaujem=document.querySelector('input[name=zaujem]:checked');
+    var err=document.getElementById('error');
+    var btn=form.querySelector('button[type=submit]');
+    var msgs=[];
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) msgs.push('Skontroluj prosím e-mail — vyzerá neúplný.');
+    if(!segment) msgs.push('Vyber prosím, kto si (opatrovateľka / remeselník / iné).');
+    if(!zaujem) msgs.push('Vyber prosím jednu možnosť o celom balíku — pomáha nám to rozhodnúť, či ho dorobiť.');
+    if(msgs.length){ err.textContent=msgs.join(' '); err.style.display='block'; return; }
+    if(ENDPOINT.indexOf('__')===0){ err.textContent='Formulár sa práve nastavuje. Skús to prosím o chvíľu.'; err.style.display='block'; return; }
+    err.style.display='none'; btn.disabled=true; btn.textContent='Posielam…';
+    var payload=Object.assign({},utm,{
+      email:email, segment:segment.value, zaujem:zaujem.value,
+      chyba:document.getElementById('chyba').value.trim(),
+      suhlas:document.getElementById('suhlas').checked,
+      web:form.querySelector('input[name=web]').value,
+      started_at:startedAt, referrer:document.referrer||'', user_agent:navigator.userAgent
+    });
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if(!data.ok) throw new Error(data.error||'server_error');
+        document.getElementById('formBox').style.display='none';
+        var ok=document.getElementById('success'); ok.style.display='block';
+        ok.scrollIntoView({behavior:'smooth',block:'center'});
+      })
+      .catch(function(){
+        err.textContent='Nepodarilo sa odoslať. Skontroluj pripojenie a skús to ešte raz.';
+        err.style.display='block'; btn.disabled=false; btn.textContent='Poslať ukážku zadarmo';
+      });
+  });
+})();
+</script>
+</body>
+</html>
